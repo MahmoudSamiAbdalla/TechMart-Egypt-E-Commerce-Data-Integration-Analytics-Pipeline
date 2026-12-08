@@ -9,6 +9,8 @@
 
 An end-to-end **Data Engineering Pipeline** for oceanographic **ARGO** float profile data. It extracts scientific **NetCDF (`*_prof.nc`)** files from **Ifremer GDAC** (or local offline archives), validates and cleans measurements using ARGO Quality Control (QC) standards, models them into a **Star Schema** in **SQL Server (`OceanDB`)** (with **SQLite** support for local testing), builds tested analytics marts with **dbt**, orchestrates weekly runs via **Apache Airflow**, and visualizes trajectories and depth profiles in an interactive **Streamlit + Folium + Plotly** dashboard.
 
+![ARGO Ocean Data Engineering Pipeline Infographic](docs/argo_infographic.jpg)
+
 ---
 
 ## Architecture
