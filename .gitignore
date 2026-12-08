@@ -218,3 +218,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ARGO project generated artifacts
+*.db
+data/processed/
+data/raw/
+dbt_ocean/logs/
+dbt_ocean/target/
+dbt_ocean/.user.yml
+
