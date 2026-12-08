@@ -14,7 +14,7 @@ services:
     ports:
       - "8080:8080"
     command: >
-      bash -c "pip install --no-cache-dir pandas xarray netCDF4 requests numpy &&
+      bash -c "pip install --no-cache-dir 'numpy<2' 'pandas<2.2' 'xarray==2024.3.0' 'netCDF4<1.7.2' &&
       airflow db migrate &&
       (airflow users create --username admin --firstname Admin --lastname User --role Admin --email admin@example.com --password admin || true) &&
       airflow standalone"
