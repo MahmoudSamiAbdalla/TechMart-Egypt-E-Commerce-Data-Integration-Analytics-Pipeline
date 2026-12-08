@@ -1,0 +1,27 @@
+# Requires MSSQL_SA_PASSWORD via environment variable or .env file
+x-db-url: &dburl "mssql+pyodbc://sa:${MSSQL_SA_PASSWORD:?set MSSQL_SA_PASSWORD before running (env var or .env file)}@sqlserver:1433/OceanDB?driver=ODBC+Driver+18+for+SQL+Server&TrustServerCertificate=yes"
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?set MSSQL_SA_PASSWORD before running (env var or .env file)}"
+    # Bind to localhost only; containers communicate over the internal compose network
+    ports: ["127.0.0.1:1433:1433"]
+    volumes: ["sqldata:/var/opt/mssql"]
+  pipeline:
+    build: .
+    command: ["python", "argo_phase2.py", "--overwrite"]
+    environment:
+      ARGO_DB_URL: *dburl
+    volumes: ["./data:/app/data"]
+    depends_on: [sqlserver]
+    profiles: ["jobs"]
+  dashboard:
+    build: .
+    environment:
+      ARGO_DB_URL: *dburl
+    ports: ["8501:8501"]
+    depends_on: [sqlserver]
+volumes:
+  sqldata:

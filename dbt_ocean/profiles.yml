@@ -1,0 +1,13 @@
+dbt_ocean:
+  target: dev
+  outputs:
+    dev:
+      type: sqlserver
+      driver: "{{ env_var('DBT_DRIVER', 'ODBC Driver 17 for SQL Server') }}"
+      server: "{{ env_var('DBT_SERVER', '127.0.0.1') }}"
+      port: 1433
+      database: "{{ env_var('DBT_DATABASE', 'OceanDB') }}"
+      schema: dbo
+      user: "{{ env_var('DBT_USER', 'sa') }}"
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      trust_cert: true
